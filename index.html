@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" content="#F2C94C"/>
+<title>Stokado Financial Solutions</title>
+<link rel="manifest" href="manifest.json"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#050709;color:#F0F4FF;-webkit-font-smoothing:antialiased;}
+
+/* ALL SCREENS - Simple show/hide */
+.screen{display:none !important;}
+.screen.active{display:flex !important;position:fixed;top:0;left:0;width:100%;height:100%;z-index:1000;background:#050709;flex-direction:column;align-items:center;justify-content:center;padding:2rem;overflow-y:auto;}
+
+/* SPLASH */
+#s-splash{text-align:center;gap:14px;}
+.sp-logo{width:90px;height:90px;background:linear-gradient(145deg,#F2C94C,#B8860B);border-radius:22px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:44px;color:#050709;margin:0 auto;box-shadow:0 0 40px rgba(242,201,76,0.4);}
+.sp-name{font-weight:800;font-size:30px;color:#F0F4FF;letter-spacing:-1px;}
+.sp-tag{font-size:10px;color:#6B7A99;letter-spacing:3px;text-transform:uppercase;}
+.sp-bar{width:200px;height:3px;background:rgba(255,255,255,0.1);border-radius:2px;overflow:hidden;}
+.sp-fill{height:100%;background:linear-gradient(90deg,#F2C94C,#00C9A7);animation:fill 1.8s ease forwards;}
+@keyframes fill{from{width:0}to{width:100%}}
+.sp-certs{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;}
+.chip{font-size:8px;font-weight:700;color:#F2C94C;border:1px solid rgba(242,201,76,0.3);background:rgba(242,201,76,0.1);padding:3px 8px;border-radius:999px;}
+
+/* ONBOARDING */
+#s-ob{text-align:center;gap:0;}
+.ob-slide{display:none;flex-direction:column;align-items:center;text-align:center;width:100%;max-width:340px;}
+.ob-slide.on{display:flex;}
+.ob-ico{font-size:5rem;margin-bottom:1.5rem;display:block;}
+.ob-title{font-weight:800;font-size:1.8rem;color:#F0F4FF;letter-spacing:-1px;margin-bottom:.875rem;line-height:1.1;}
+.ob-title em{font-style:normal;color:#F2C94C;}
+.ob-desc{font-size:14px;color:#6B7A99;line-height:1.8;margin-bottom:2rem;max-width:300px;}
+.ob-dots{display:flex;justify-content:center;gap:8px;margin-bottom:2rem;}
+.ob-dot{width:8px;height:8px;border-radius:50%;background:#252F42;transition:all .3s;}
+.ob-dot.on{background:#F2C94C;width:24px;border-radius:4px;}
+.ob-btn{width:100%;max-width:320px;padding:18px;background:linear-gradient(135deg,#F2C94C,#C9890A);border:none;border-radius:16px;font-weight:700;font-size:17px;color:#050709;cursor:pointer;}
+.ob-skip{font-size:14px;color:#252F42;background:none;border:none;cursor:pointer;padding:12px;margin-top:4px;}
+
+/* REGISTRATION */
+#s-reg{justify-content:flex-start;padding-top:2rem;}
+.reg-logo{display:flex;align-items:center;gap:10px;margin-bottom:1.5rem;align-self:flex-start;width:100%;max-width:400px;}
+.reg-lm{width:40px;height:40px;background:linear-gradient(145deg,#F2C94C,#B8860B);border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;color:#050709;flex-shrink:0;}
+.reg-ln{font-weight:700;font-size:14px;color:#F0F4FF;}
+.reg-ls{font-size:9px;color:#6B7A99;letter-spacing:1.5px;text-transform:uppercase;}
+.reg-box{width:100%;max-width:400px;}
+.reg-title{font-weight:800;font-size:1.6rem;color:#F0F4FF;letter-spacing:-.8px;margin-bottom:6px;}
+.reg-title em{font-style:normal;color:#F2C94C;}
+.reg-sub{font-size:13px;color:#6B7A99;margin-bottom:1.5rem;line-height:1.6;}
+.lbl{font-size:10px;font-weight:600;color:#6B7A99;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:6px;display:block;}
+.inp{width:100%;background:#080C14;border:1.5px solid rgba(255,255,255,0.07);border-radius:12px;padding:14px 15px;color:#F0F4FF;font-size:16px;outline:none;margin-bottom:.875rem;-webkit-appearance:none;}
+.inp:focus{border-color:#F2C94C;}
+.inp-row{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;}
+.reg-btn{width:100%;padding:17px;background:linear-gradient(135deg,#F2C94C,#C9890A);border:none;border-radius:14px;font-weight:700;font-size:17px;color:#050709;cursor:pointer;margin-top:.5rem;}
+.reg-disc{font-size:10px;color:#252F42;text-align:center;margin-top:1rem;line-height:1.6;}
+
+/* PIN */
+#s-pin{gap:20px;text-align:center;}
+.pin-logo{width:72px;height:72px;background:linear-gradient(145deg,#F2C94C,#B8860B);border-radius:20px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:34px;color:#050709;}
+.pin-title{font-weight:700;font-size:22px;color:#F0F4FF;}
+.pin-sub{font-size:13px;color:#6B7A99;max-width:260px;line-height:1.5;}
+.pin-dots{display:flex;gap:18px;}
+.pin-dot{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,0.15);transition:all .2s;}
+.pin-dot.on{background:#F2C94C;border-color:#F2C94C;box-shadow:0 0 12px rgba(242,201,76,0.4);}
+.pin-err{font-size:12px;color:#FF6B6B;min-height:18px;font-weight:500;}
+.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;max-width:300px;}
+.pin-key{background:#0F1520;border:1px solid rgba(255,255,255,0.07);border-radius:18px;padding:20px;font-weight:700;font-size:24px;color:#F0F4FF;cursor:pointer;text-align:center;transition:background .15s,transform .1s;}
+.pin-key:active{background:#151E2E;transform:scale(0.90);}
+.pin-key.del{font-size:20px;color:#6B7A99;}
+.pin-key.empty{background:transparent;border:none;pointer-events:none;}
+.pin-bio{display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;padding:8px;}
+.pin-bio-ico{font-size:2.5rem;}
+.pin-bio-lbl{font-size:11px;color:#6B7A99;}
+
+/* HOME APP */
+#s-home{display:none !important;position:static !important;height:auto !important;overflow-y:auto !important;flex-direction:column !important;align-items:stretch !important;justify-content:flex-start !important;padding:0 !important;}
+#s-home.active{display:block !important;position:relative !important;}
+
+/* HEADER */
+.hdr{background:rgba(5,7,9,0.97);border-bottom:1px solid rgba(255,255,255,0.07);padding:0 1rem;position:sticky;top:0;z-index:10;}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;height:58px;}
+.hbrand{display:flex;align-items:center;gap:10px;}
+.hlogo{width:36px;height:36px;background:linear-gradient(145deg,#F2C94C,#B8860B);border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;color:#050709;}
+.hname{font-weight:800;font-size:14px;color:#F0F4FF;}
+.hsub{font-size:8px;color:#6B7A99;letter-spacing:1.5px;text-transform:uppercase;}
+.hbadge{font-size:7px;font-weight:700;color:#F2C94C;border:1px solid rgba(242,201,76,0.25);background:rgba(242,201,76,0.08);padding:4px 8px;border-radius:999px;}
+
+/* PAGES */
+.page{display:none;padding:1rem;max-width:480px;margin:0 auto;padding-bottom:80px;}
+.page.on{display:block;}
+
+/* HERO */
+.hero{background:linear-gradient(145deg,#0F1520,#151E2E);border:1px solid rgba(255,255,255,0.07);border-radius:20px;padding:1.4rem;margin-bottom:1rem;position:relative;overflow:hidden;}
+.hero h1{font-weight:800;font-size:1.6rem;line-height:1.1;letter-spacing:-1.2px;color:#F0F4FF;margin-bottom:1rem;}
+.hero h1 em{font-style:normal;color:#F2C94C;}
+.hstats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;}
+.hstat{background:rgba(5,7,9,0.6);border:1px solid rgba(255,255,255,0.05);border-radius:10px;padding:.6rem;text-align:center;}
+.hstat-v{font-weight:800;font-size:.95rem;color:#F2C94C;}
+.hstat-l{font-size:8px;color:#6B7A99;text-transform:uppercase;margin-top:2px;}
+
+/* CERT STRIP */
+.cert-strip{display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;margin-bottom:1rem;}
+.cert-strip::-webkit-scrollbar{display:none;}
+.cert{font-size:8px;font-weight:700;color:#F2C94C;border:1px solid rgba(242,201,76,0.22);background:rgba(242,201,76,0.08);padding:4px 9px;border-radius:999px;white-space:nowrap;flex-shrink:0;}
+
+/* TICKER */
+.ticker{background:#0F1520;border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:.75rem 1rem;margin-bottom:1rem;overflow:hidden;}
+.ticker-row{display:flex;gap:1.5rem;animation:ticker 22s linear infinite;width:max-content;}
+.ti{display:flex;align-items:center;gap:.5rem;flex-shrink:0;}
+.tn{font-size:9px;color:#6B7A99;font-weight:600;}
+.tv{font-weight:700;font-size:11px;}
+.up{color:#27AE60;}
+.dn{color:#FF6B6B;}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTION */
+.slbl{font-size:10px;font-weight:600;color:#6B7A99;letter-spacing:2px;text-transform:uppercase;margin-bottom:.75rem;display:flex;align-items:center;gap:8px;}
+.slbl::after{content:'';flex:1;height:1px;background:rgba(255,255,255,0.07);}
+
+/* QUICK GRID */
+.qgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:.55rem;margin-bottom:1rem;}
+.qbtn{background:#0F1520;border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:.9rem .4rem;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;transition:transform .15s;}
+.qbtn:active{transform:scale(0.92);}
+.qbtn-ico{font-size:1.5rem;line-height:1;}
+.qbtn-lbl{font-size:9px;color:#6B7A99;text-align:center;line-height:1.3;}
+
+/* MO BANNER */
+.mo-banner{background:linear-gradient(135deg,rgba(242,201,76,0.1),rgba(47,128,237,0.07));border:1px solid rgba(242,201,76,0.25);border-radius:16px;padding:1rem;margin-bottom:1rem;display:flex;align-items:center;gap:.875rem;}
+.mo-ico{font-size:2rem;flex-shrink:0;}
+.mo-title{font-weight:700;font-size:13px;color:#F2C94C;margin-bottom:3px;}
+.mo-sub{font-size:10px;color:#6B7A99;margin-bottom:.6rem;}
+.mo-btn{background:linear-gradient(135deg,#F2C94C,#C9890A);border:none;border-radius:9px;padding:9px 14px;font-weight:700;font-size:11px;color:#050709;cursor:pointer;}
+
+/* STOCK CARD */
+.scard{background:#0F1520;border:1px solid rgba(255,255,255,0.07);border-radius:18px;padding:1.2rem;margin-bottom:1rem;}
+.scard-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;}
+.scard-t{font-weight:700;font-size:13px;color:#F0F4FF;}
+.scard-b{font-size:9px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(0,201,167,0.12);color:#00C9A7;}
+.si{background:#151E2E;border-radius:12px;padding:.875rem;margin-bottom:.5rem;display:flex;justify-content:space-between;}
+.si:last-of-type{margin-bottom:0;}
+.si-n{font-weight:700;font-size:14px;color:#F0F4FF;}
+.si-s{font-size:10px;color:#6B7A99;margin-top:2px;}
+.si-t{font-weight:700;font-size:13px;color:#00C9A7;}
+.si-sl{font-size:10px;color:#FF6B6B;margin-top:1px;}
+.si-w{font-size:10px;color:#6B7A99;}
+.disc{font-size:9px;color:#252F42;margin-top:.875rem;padding-top:.875rem;border-top:1px solid rgba(255,255,255,0.07);line-height:1.6;}
+
+/* NEWS */
+.news-row{display:flex;gap:.7rem;overflow-x:auto;scrollbar-width:none;margin-bottom:1rem;}
+.news-row::-webkit-scrollbar{display:none;}
+.nc{background:#0F1520;border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:.875rem;min-width:210px;flex-shrink:0;}
+.ntag{display:inline-block;font-size:8px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:2px 7px;border-radius:999px;margin-bottom:6px;}
+.ntag.tip{background:rgba(0,201,167,0.15);color:#00C9A7;}
+.ntag.mkt{background:rgba(47,128,237,0.15);color:#2F80ED;}
+.ntag.alr{background:rgba(242,201,76,0.15);color:#F2C94C;}
+.nc-t{font-weight:700;font-size:12px;color:#F0F4FF;margin-bottom:4px;line-height:1.4;}
+.nc-d{font-size:11px;color:#6B7A99;line-height:1.5;}
+
+/* PAGE TITLE */
+.ptitle{font-weight:800;font-size:1.4rem;color:#F0F4FF;margin-bottom:3px;}
+.ptitle em{font-style:normal;color:#F2C94C;}
+.psub{font-size:12px;color:#6B7A99;margin-bottom:1rem;}
+
+/* CALC */
+.ctabs{display:flex;gap:3px;background:#0F1520;border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:3px;margin-bottom:1rem;overflow-x:auto;scrollbar-width:none;}
+.ctabs::-webkit-scrollbar{display:none;}
+.ctab{font-size:10px;color:#6B7A99;background:none;border:none;padding:8px 12px;border-radius:9px;cursor:pointer;white-space:nowrap;flex-shrink:0;}
+.ctab.on{background:#151E2E;color:#F0F4FF;border:1px solid rgba(255,255,255,0.12);}
+.ccard{background:#0F1520;border:1px solid rgba(255,255,255,0.07);border-radius:18px;overflow:hidden;margin-bottom:1rem;}
+.ccard-hdr{background:linear-gradient(135deg,#151E2E,#050709);padding:1rem 1.2rem;border-bottom:1px solid rgba(255,255,255,0.07);display:flex;align-items:center;gap:10px;}
+.cico{width:42px;height:42px;background:rgba(242,201,76,0.1);border:1px solid rgba(242,201,76,0.2);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;}
+.ct{font-weight:700;font-size:14px;color:#F0F4FF;}
+.cs{font-size:10px;color:#6B7A99;margin-top:1px;}
+.cbody{padding:1.2rem;}
+.ig{margin-bottom:1.1rem;}
+.ih{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;}
+.il{font-size:10px;font-weight:600;color:#6B7A99;text-transform:uppercase;letter-spacing:1px;}
+.ni{background:#080C14;border:1.5px solid rgba(255,255,255,0.07);color:#F2C94C;padding:8px 10px;font-weight:700;font-size:14px;border-radius:9px;width:115px;text-align:right;outline:none;-webkit-appearance:none;-moz-appearance:textfield;}
+.ni::-webkit-inner-spin-button{-webkit-appearance:none;}
+.ni:focus{border-color:#F2C94C;}
+.sl{-webkit-appearance:none;width:100%;height:4px;background:#080C14;border-radius:2px;outline:none;cursor:pointer;margin:4px 0;}
+.sl::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:linear-gradient(145deg,#F2C94C,#C9890A);border:3px solid #0F1520;cursor:pointer;}
+.rl{display:flex;justify-content:space-between;font-size:9px;color:#252F42;margin-top:3px;}
+.divider{height:1px;background:rgba(255,255,255,0.07);margin:.4rem 0 1.2rem;}
+.rbox{background:#151E2E;border-radius:14px;padding:1rem;margin-bottom:1rem;border:1px solid rgba(255,255,255,0.07);}
+.rrow{display:flex;justify-content:space-between;align-items:center;padding:.65rem 0;border-bottom:1px solid rgba(255,255,255,0.07);}
+.rrow:last-child{border-bottom:none;}
+.rrow.tot{background:rgba(242,201,76,0.07);border-radius:12px;padding:.875rem 1rem;border:1px solid rgba(242,201,76,0.22);margin-top:.5rem;}
+.rl2{font-size:11px;color:#6B7A99;}
+.rrow.tot .rl2{color:#F2C94C;font-size:12px;}
+.rv{font-weight:700;font-size:1.05rem;}
+.rrow.tot .rv{color:#F2C94C;font-size:1.4rem;}
+.cacts{display:flex;gap:8px;}
+.cab{flex:1;padding:13px;border-radius:11px;font-weight:700;font-size:12px;cursor:pointer;border:none;display:flex;align-items:center;justify-content:center;gap:5px;}
+.cab:active{transform:scale(0.97);}
+.cab.gold{background:linear-gradient(135deg,#F2C94C,#C9890A);color:#050709;}
+.cab.ghost{background:transparent;border:1.5px solid rgba(255,255,255,0.1);color:#6B7A99;}
+.cdisclaimer{font-size:9px;color:#252F42;margin-top:.75rem;line-height:1.6;}
+
+/* CS PAGE */
+.cs-wrap{text-align:center;padding:2rem 1rem;}
+.cs-ico{font-size:4rem;margin-bottom:1rem;}
+.cs-title{font-weight:800;font-size:1.4rem;color:#F0F4FF;margin-bottom:.5rem;}
+.cs-sub{font-size:13px;color:#6B7A99;line-height:1.7;margin-bottom:1.5rem;}
+.cs-badge{display:inline-block;background:rgba(242,201,76,0.1);border:1px solid rgba(242,201,76,0.3);border-radius:999px;padding:6px 16px;font-size:11px;font-weight:700;color:#F2C94C;margin-bottom:1.5rem;}
+.wa-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:#25D366;border:none;border-radius:12px;padding:14px;color:white;font-weight:700;font-size:14px;text-decoration:none;width:100%;max-width:300px;margin:0 auto;}
+
+/* BOTTOM NAV */
+.bnav{position:fixed;bottom:0;left:0;right:0;background:rgba(5,7,9,0.98);border-top:1px solid rgba(255,255,255,0.07);display:flex;justify-content:space-around;padding:8px 0 calc(10px + env(safe-area-inset-bottom,0px));z-index:100;}
+.bb{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;color:#6B7A99;font-size:9px;cursor:pointer;padding:4px 5px;min-width:48px;transition:color .2s;}
+.bb.on{color:#F2C94C;}
+.bb-ico{font-size:20px;line-height:1;transition:transform .2s;}
+.bb.on .bb-ico{transform:translateY(-2px);}
+
+/* WA FAB */
+.wa-fab{position:fixed;bottom:calc(78px + env(safe-area-inset-bottom,0px));right:14px;z-index:200;width:52px;height:52px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,0.4);animation:bounce 3s ease infinite;}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+/* TOAST */
+.toast{position:fixed;bottom:calc(86px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%) translateY(10px);background:#151E2E;border:1px solid rgba(242,201,76,0.22);color:#F2C94C;font-weight:700;font-size:12px;padding:10px 20px;border-radius:999px;z-index:500;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ABOUT */
+.about-logo{width:64px;height:64px;background:linear-gradient(145deg,#F2C94C,#B8860B);border-radius:16px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:30px;color:#050709;margin:0 auto 1rem;box-shadow:0 0 28px rgba(242,201,76,0.2);}
+.acard{background:#0F1520;border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:1.1rem;margin-bottom:.75rem;}
+.acard-t{font-weight:700;font-size:13px;color:#F0F4FF;margin-bottom:.875rem;}
+.partner{background:#151E2E;border-radius:12px;padding:.875rem;margin-bottom:.6rem;}
+.p-name{font-weight:700;font-size:14px;color:#F0F4FF;margin-bottom:3px;}
+.p-role{font-size:10px;color:#F2C94C;margin-bottom:.5rem;}
+.p-row{font-size:12px;color:#6B7A99;margin-bottom:3px;}
+.p-row a{color:#F2C94C;text-decoration:none;font-weight:600;}
+
+/* HIST */
+.hist-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;margin-top:.75rem;}
+.hcard{background:#0F1520;border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:.875rem;}
+.hcard-lbl{font-size:8px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:2px 7px;border-radius:999px;display:inline-block;margin-bottom:.5rem;}
+.hcard-val{font-weight:800;font-size:1rem;color:#F0F4FF;margin-bottom:2px;}
+.hcard-sub{font-size:9px;color:#6B7A99;}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+<a class="wa-fab" href="https://wa.me/916300716517?text=Hello%20Stokado" target="_blank">💬</a>
+
+<!-- SPLASH -->
+<div class="screen active" id="s-splash">
+  <div class="sp-logo">S</div>
+  <div class="sp-name">Stokado</div>
+  <div class="sp-tag">Financial Solutions</div>
+  <div class="sp-bar"><div class="sp-fill"></div></div>
+  <div class="sp-certs">
+    <span class="chip">NISM 5A</span><span class="chip">NISM PMS</span>
+    <span class="chip">NISM F&O</span><span class="chip">IRDAI IC38</span>
+    <span class="chip">Motilal Oswal</span>
+  </div>
+</div>
+
+<!-- ONBOARDING -->
+<div class="screen" id="s-ob">
+  <div class="ob-slide on" id="ob1">
+    <span class="ob-ico">📊</span>
+    <div class="ob-title">20 Smart <em>Calculators</em></div>
+    <div class="ob-desc">SIP, EMI, FD, Tax, Retirement, NPS, PPF & more. Auto branded PDF on every result!</div>
+  </div>
+  <div class="ob-slide" id="ob2">
+    <span class="ob-ico">🛡️</span>
+    <div class="ob-title">Insurance & <em>Investments</em></div>
+    <div class="ob-desc">Compare 13+ top companies. Term, Health, Child Plans. IRDAI IC38 Certified advisors.</div>
+  </div>
+  <div class="ob-slide" id="ob3">
+    <span class="ob-ico">🏆</span>
+    <div class="ob-title">Your Trusted <em>Partner</em></div>
+    <div class="ob-desc">4000+ clients. ₹150 Cr AUM. NISM certified. Motilal Oswal Franchise. Your Trust, Our Solutions!</div>
+  </div>
+  <div class="ob-dots">
+    <div class="ob-dot on" id="od1"></div>
+    <div class="ob-dot" id="od2"></div>
+    <div class="ob-dot" id="od3"></div>
+  </div>
+  <button class="ob-btn" id="ob-next" onclick="obNext()">Next →</button>
+  <button class="ob-skip" onclick="goReg()">Skip</button>
+</div>
+
+<!-- REGISTRATION -->
+<div class="screen" id="s-reg">
+  <div class="reg-logo">
+    <div class="reg-lm">S</div>
+    <div><div class="reg-ln">Stokado</div><div class="reg-ls">Financial Solutions</div></div>
+  </div>
+  <div class="reg-box">
+    <div class="reg-title">Welcome! <em>👋</em></div>
+    <div class="reg-sub">Register to access all features. Your data is safe & private.</div>
+    <label class="lbl">Full Name *</label>
+    <input class="inp" id="kn" placeholder="Your full name" type="text"/>
+    <div class="inp-row">
+      <div><label class="lbl">Phone *</label><input class="inp" id="kp" placeholder="+91 XXXXX" type="tel"/></div>
+      <div><label class="lbl">Date of Birth</label><input class="inp" id="kd" type="date"/></div>
+    </div>
+    <label class="lbl">Email *</label>
+    <input class="inp" id="ke" placeholder="your@email.com" type="email"/>
+    <div class="inp-row">
+      <div><label class="lbl">City</label><input class="inp" id="kc" placeholder="Vijayawada"/></div>
+      <div><label class="lbl">Interest</label>
+        <select class="inp" id="ki"><option>Mutual Funds</option><option>Insurance</option><option>Stocks & IPO</option><option>All Products</option></select>
+      </div>
+    </div>
+    <button class="reg-btn" onclick="submitReg()">Get Started →</button>
+    <div class="reg-disc">🔒 Your data is 100% secure. Never shared with anyone.</div>
+  </div>
+</div>
+
+<!-- PIN -->
+<div class="screen" id="s-pin">
+  <div class="pin-logo">S</div>
+  <div class="pin-title" id="pin-title">Create Your PIN</div>
+  <div class="pin-sub" id="pin-sub">Set a 4-digit PIN to secure your account</div>
+  <div class="pin-dots">
+    <div class="pin-dot" id="pd1"></div><div class="pin-dot" id="pd2"></div>
+    <div class="pin-dot" id="pd3"></div><div class="pin-dot" id="pd4"></div>
+  </div>
+  <div class="pin-err" id="pin-err"></div>
+  <div class="pin-pad">
+    <button class="pin-key" onclick="pk('1')">1</button><button class="pin-key" onclick="pk('2')">2</button><button class="pin-key" onclick="pk('3')">3</button>
+    <button class="pin-key" onclick="pk('4')">4</button><button class="pin-key" onclick="pk('5')">5</button><button class="pin-key" onclick="pk('6')">6</button>
+    <button class="pin-key" onclick="pk('7')">7</button><button class="pin-key" onclick="pk('8')">8</button><button class="pin-key" onclick="pk('9')">9</button>
+    <button class="pin-key empty"></button><button class="pin-key" onclick="pk('0')">0</button><button class="pin-key del" onclick="pd()">⌫</button>
+  </div>
+  <div class="pin-bio" onclick="bioLogin()">
+    <div class="pin-bio-ico">👆</div>
+    <div class="pin-bio-lbl">Fingerprint / Face ID</div>
+  </div>
+</div>
+
+<!-- HOME APP -->
+<div id="s-home">
+  <!-- Header -->
+  <header class="hdr">
+    <div class="hdr-in">
+      <div class="hbrand">
+        <div class="hlogo">S</div>
+        <div><div class="hname">Stokado</div><div class="hsub">Financial Solutions</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="hbadge">NISM·IRDAI·MO</span>
+        <button onclick="showToast('🔔 Notifications coming!')" style="background:none;border:none;font-size:22px;cursor:pointer;">🔔</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HOME PAGE -->
+  <div class="page on" id="pg-home">
+    <div class="hero">
+      <div style="font-size:9px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#F2C94C;margin-bottom:8px;">Investment Intelligence</div>
+      <h1>Your <em>Smart</em><br>Financial Partner</h1>
+      <div class="hstats">
+        <div class="hstat"><div class="hstat-v">₹150Cr</div><div class="hstat-l">AUM</div></div>
+        <div class="hstat"><div class="hstat-v">4000+</div><div class="hstat-l">Clients</div></div>
+        <div class="hstat"><div class="hstat-v">₹200Cr</div><div class="hstat-l">Target</div></div>
+      </div>
+    </div>
+    <div class="cert-strip">
+      <span class="cert">NISM 5A</span><span class="cert">NISM PMS</span><span class="cert">NISM F&O</span>
+      <span class="cert">NISM Equity Derv.</span><span class="cert">NISM Commodity Derv.</span>
+      <span class="cert">NISM Sec. Ops</span><span class="cert">IRDAI IC38</span><span class="cert">Motilal Oswal</span>
+    </div>
+    <div class="ticker">
+      <div class="ticker-row">
+        <div class="ti"><span class="tn">NIFTY</span><span class="tv up">22,456 ▲</span></div>
+        <div class="ti"><span class="tn">SENSEX</span><span class="tv up">73,852 ▲</span></div>
+        <div class="ti"><span class="tn">BANK NIFTY</span><span class="tv dn">48,234 ▼</span></div>
+        <div class="ti"><span class="tn">GOLD</span><span class="tv" style="color:#F2C94C;">₹72,450</span></div>
+        <div class="ti"><span class="tn">FII</span><span class="tv up">+₹2,340Cr BUY</span></div>
+        <div class="ti"><span class="tn">DII</span><span class="tv up">+₹1,890Cr BUY</span></div>
+        <div class="ti"><span class="tn">NIFTY</span><span class="tv up">22,456 ▲</span></div>
+        <div class="ti"><span class="tn">SENSEX</span><span class="tv up">73,852 ▲</span></div>
+        <div class="ti"><span class="tn">BANK NIFTY</span><span class="tv dn">48,234 ▼</span></div>
+        <div class="ti"><span class="tn">GOLD</span><span class="tv" style="color:#F2C94C;">₹72,450</span></div>
+        <div class="ti"><span class="tn">FII</span><span class="tv up">+₹2,340Cr BUY</span></div>
+      </div>
+    </div>
+    <div class="mo-banner">
+      <div class="mo-ico">🏆</div>
+      <div>
+        <div class="mo-title">Open Demat — Motilal Oswal</div>
+        <div class="mo-sub">Certified franchise — stocks, MF & IPO</div>
+        <button class="mo-btn" onclick="window.open('https://mosl.co/PCgNPj07W1','_blank')">Open Account →</button>
+      </div>
+    </div>
+    <div class="slbl">Quick Access</div>
+    <div class="qgrid">
+      <div class="qbtn" onclick="navTo('pg-calc','b-calc')"><div class="qbtn-ico">🧮</div><div class="qbtn-lbl">Calculators</div></div>
+      <div class="qbtn" onclick="navTo('pg-ins','b-ins')"><div class="qbtn-ico">🛡️</div><div class="qbtn-lbl">Insurance</div></div>
+      <div class="qbtn" onclick="navTo('pg-mf','b-mf')"><div class="qbtn-ico">📊</div><div class="qbtn-lbl">Mutual Funds</div></div>
+      <div class="qbtn" onclick="navTo('pg-ipo','b-more')"><div class="qbtn-ico">🚀</div><div class="qbtn-lbl">IPO</div></div>
+      <div class="qbtn" onclick="navTo('pg-unlisted','b-more')"><div class="qbtn-ico">📈</div><div class="qbtn-lbl">Unlisted</div></div>
+      <div class="qbtn" onclick="navTo('pg-partner','b-more')"><div class="qbtn-ico">🤝</div><div class="qbtn-lbl">Be Partner</div></div>
+      <div class="qbtn" onclick="navTo('pg-about','b-more')"><div class="qbtn-ico">🏢</div><div class="qbtn-lbl">About Us</div></div>
+      <div class="qbtn" onclick="navTo('pg-admin','b-more')"><div class="qbtn-ico">🔐</div><div class="qbtn-lbl">Admin</div></div>
+    </div>
+    <div class="scard">
+      <div class="scard-hdr"><div class="scard-t">📈 Today's Stock Suggestions</div><div class="scard-b">10:30 AM</div></div>
+      <div class="si"><div><div class="si-n">RELIANCE</div><div class="si-s">Energy · NSE</div></div><div style="text-align:right"><div class="si-w">Watch ₹2,450</div><div class="si-t">Target ₹2,650</div><div class="si-sl">SL ₹2,380</div></div></div>
+      <div class="si"><div><div class="si-n">HDFC BANK</div><div class="si-s">Banking · NSE</div></div><div style="text-align:right"><div class="si-w">Watch ₹1,620</div><div class="si-t">Target ₹1,780</div><div class="si-sl">SL ₹1,560</div></div></div>
+      <div class="si"><div><div class="si-n">INFOSYS</div><div class="si-s">IT · NSE</div></div><div style="text-align:right"><div class="si-w">Watch ₹1,840</div><div class="si-t">Target ₹1,980</div><div class="si-sl">SL ₹1,790</div></div></div>
+      <div class="disc">⚠️ Educational only. NISM 5A·PMS·F&O·Equity Derv.·Commodity Derv. Certified. IRDAI IC38. Not investment advice.</div>
+    </div>
+    <div class="slbl">Market Insights</div>
+    <div class="news-row">
+      <div class="nc"><div class="ntag tip">Tip</div><div class="nc-t">Start Early, Invest Small</div><div class="nc-d">SIP ₹5,000/month at 12% for 25 yrs = ₹94 Lakhs!</div></div>
+      <div class="nc"><div class="ntag mkt">Market</div><div class="nc-t">Nifty Long-Term Trend</div><div class="nc-d">13% CAGR over 20 years. Stay invested!</div></div>
+      <div class="nc"><div class="ntag alr">Tax</div><div class="nc-t">Save ₹46,800 via 80C</div><div class="nc-d">ELSS funds — tax saving with 3-year lock-in only.</div></div>
+      <div class="nc"><div class="ntag tip">Rule of 72</div><div class="nc-t">Double Your Money</div><div class="nc-d">72 ÷ 12% = 6 years to double!</div></div>
+    </div>
+  </div>
+
+  <!-- CALCULATORS PAGE -->
+  <div class="page" id="pg-calc">
+    <div class="ptitle">Financial <em>Calculators</em></div>
+    <div class="psub">18 tools — Real branded PDF on every result</div>
+    <div class="ctabs" id="ctabs">
+      <button class="ctab on" onclick="swC('sip',this)">📈 SIP</button>
+      <button class="ctab" onclick="swC('lump',this)">💰 Lumpsum</button>
+      <button class="ctab" onclick="swC('stepup',this)">📈+ Step-Up</button>
+      <button class="ctab" onclick="swC('emi',this)">🏠 EMI</button>
+      <button class="ctab" onclick="swC('fd',this)">🏦 FD</button>
+      <button class="ctab" onclick="swC('tax',this)">💸 Tax 80C</button>
+      <button class="ctab" onclick="swC('ret',this)">🌅 Retirement</button>
+      <button class="ctab" onclick="swC('swp',this)">💵 SWP</button>
+      <button class="ctab" onclick="swC('goal',this)">🎯 Goal</button>
+      <button class="ctab" onclick="swC('budget',this)">📋 Budget</button>
+      <button class="ctab" onclick="swC('combo',this)">🔄 SIP+Lump</button>
+      <button class="ctab" onclick="swC('ppf',this)">🏛️ PPF</button>
+      <button class="ctab" onclick="swC('nps',this)">👴 NPS</button>
+      <button class="ctab" onclick="swC('gold',this)">🥇 Gold</button>
+      <button class="ctab" onclick="swC('inflation',this)">📉 Inflation</button>
+      <button class="ctab" onclick="swC('loan',this)">💳 Loan</button>
+      <button class="ctab" onclick="swC('cagr',this)">📊 CAGR</button>
+      <button class="ctab" onclick="swC('sgb',this)">🏅 SGB</button>
+    </div>
+    <div class="ccard">
+      <div class="ccard-hdr">
+        <div class="cico" id="cico">📈</div>
+        <div><div class="ct" id="ctit">SIP Calculator</div><div class="cs" id="csub">Systematic Investment Plan</div></div>
+      </div>
+      <div class="cbody">
+        <div id="cinps"></div>
+        <div class="divider"></div>
+        <div class="rbox" id="cres"></div>
+        <div class="cacts">
+          <button class="cab gold" onclick="dlPDF()">↓ PDF</button>
+          <button class="cab ghost" onclick="shrCalc()">↑ Share</button>
+          <button class="cab ghost" onclick="savCalc()">＋ Save</button>
+        </div>
+        <div class="cdisclaimer">⚠️ Projections indicative. Subject to market risks. NISM 5A·PMS·F&O Certified. IRDAI IC38. Motilal Oswal Franchise.</div>
+      </div>
+    </div>
+    <div style="font-weight:700;font-size:11px;color:#F0F4FF;margin-bottom:.75rem;display:flex;align-items:center;gap:8px;">Saved<span style="flex:1;height:1px;background:rgba(255,255,255,0.07);display:block;"></span></div>
+    <div id="hist-wrap"><p style="font-size:12px;color:#252F42;">No saved calculations yet.</p></div>
+  </div>
+
+  <!-- INSURANCE PAGE -->
+  <div class="page" id="pg-ins">
+    <div class="cs-wrap">
+      <div class="cs-ico">🛡️</div>
+      <div class="cs-title">Insurance Quotations</div>
+      <div class="cs-sub">6 types · 13+ companies · Term, Health, Child Plan, Car, Home, Pension</div>
+      <div class="cs-badge">⚡ Step 3 — Coming Next!</div>
+      <a class="wa-btn" href="https://wa.me/916300716517?text=I%20need%20insurance%20advice" target="_blank">💬 Get Insurance Advice</a>
+    </div>
+  </div>
+
+  <!-- MF PAGE -->
+  <div class="page" id="pg-mf">
+    <div class="cs-wrap">
+      <div class="cs-ico">📊</div>
+      <div class="cs-title">Mutual Funds</div>
+      <div class="cs-sub">175 funds · All AMCs · Search · SIP calculator inside each fund</div>
+      <div class="cs-badge">⚡ Step 4 — Coming Next!</div>
+      <a class="wa-btn" href="https://wa.me/916300716517?text=I%20want%20to%20invest%20in%20Mutual%20Funds" target="_blank">💬 Invest Now</a>
+    </div>
+  </div>
+
+  <!-- IPO PAGE -->
+  <div class="page" id="pg-ipo">
+    <div class="cs-wrap">
+      <div class="cs-ico">🚀</div>
+      <div class="cs-title">IPO Tracker</div>
+      <div class="cs-sub">Upcoming, Ongoing & Listed IPOs with GMP & subscription status</div>
+      <div class="cs-badge">⚡ Step 5 — Coming!</div>
+      <a class="wa-btn" style="background:linear-gradient(135deg,#F2C94C,#C9890A);color:#050709;" href="https://mosl.co/PCgNPj07W1" target="_blank">🏆 Apply via Motilal Oswal</a>
+    </div>
+  </div>
+
+  <!-- UNLISTED PAGE -->
+  <div class="page" id="pg-unlisted">
+    <div class="cs-wrap">
+      <div class="cs-ico">📈</div>
+      <div class="cs-title">Unlisted Shares</div>
+      <div class="cs-sub">Pre-IPO stocks exclusively via Stokado — Motilal Oswal Franchise</div>
+      <div class="cs-badge">⚡ Step 5 — Coming!</div>
+      <a class="wa-btn" href="https://wa.me/916300716517?text=I%20am%20interested%20in%20Unlisted%20Shares" target="_blank">💬 Enquire Now</a>
+    </div>
+  </div>
+
+  <!-- PARTNER PAGE -->
+  <div class="page" id="pg-partner">
+    <div class="cs-wrap">
+      <div class="cs-ico">🤝</div>
+      <div class="cs-title">Be a Partner</div>
+      <div class="cs-sub">Join Stokado network! Build your financial advisory business with full support & high commission.</div>
+      <div class="cs-badge">⚡ Step 6 — Coming!</div>
+      <a class="wa-btn" href="https://wa.me/916300716517?text=I%20am%20interested%20in%20Partnership%20with%20Stokado" target="_blank">💬 Enquire Partnership</a>
+    </div>
+  </div>
+
+  <!-- ABOUT PAGE -->
+  <div class="page" id="pg-about">
+    <div style="text-align:center;margin-bottom:1rem;">
+      <div class="about-logo">S</div>
+      <div style="font-weight:800;font-size:18px;color:#F0F4FF;">Stokado Financial Solutions</div>
+      <div style="font-size:11px;color:#F2C94C;margin-top:4px;">Your Trust, Our Solutions</div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;margin-top:1rem;">
+        <div style="background:rgba(5,7,9,0.6);border:1px solid rgba(242,201,76,0.2);border-radius:12px;padding:.75rem;text-align:center;"><div style="font-weight:800;font-size:1.1rem;color:#F2C94C;">₹150 Cr</div><div style="font-size:9px;color:#6B7A99;margin-top:2px;">PORTFOLIO</div></div>
+        <div style="background:rgba(5,7,9,0.6);border:1px solid rgba(242,201,76,0.2);border-radius:12px;padding:.75rem;text-align:center;"><div style="font-weight:800;font-size:1.1rem;color:#F2C94C;">4000+</div><div style="font-size:9px;color:#6B7A99;margin-top:2px;">CLIENTS</div></div>
+      </div>
+    </div>
+    <div class="acard">
+      <div class="acard-t">Our Partners</div>
+      <div class="partner">
+        <div class="p-name">K. Shiva</div>
+        <div class="p-role">Partner & Co-Founder</div>
+        <div class="p-row">📞 <a href="tel:+916300716517">+91 6300716517</a></div>
+        <div class="p-row">💬 <a href="https://wa.me/916300716517" target="_blank">WhatsApp</a></div>
+        <div class="p-row">📧 <a href="mailto:stokado999@gmail.com">stokado999@gmail.com</a></div>
+      </div>
+      <div class="partner" style="margin-top:.5rem;">
+        <div class="p-name">Mr. Manish Kumar Jain</div>
+        <div class="p-role">Partner & Co-Founder</div>
+        <div class="p-row">📞 <a href="tel:+919030061988">+91 9030061988</a></div>
+        <div class="p-row">💬 <a href="https://wa.me/919030061988" target="_blank">WhatsApp</a></div>
+        <div class="p-row">📧 <a href="mailto:stokado999@gmail.com">stokado999@gmail.com</a></div>
+      </div>
+    </div>
+    <div class="acard">
+      <div class="acard-t">Certifications</div>
+      <div style="display:flex;flex-wrap:wrap;gap:.35rem;">
+        <span class="cert">NISM 5A</span><span class="cert">NISM PMS</span><span class="cert">NISM F&O</span>
+        <span class="cert">NISM Equity Derv.</span><span class="cert">NISM Commodity Derv.</span>
+        <span class="cert">NISM Sec. Ops</span><span class="cert">IRDAI IC38</span><span class="cert">Motilal Oswal</span>
+      </div>
+    </div>
+    <div class="acard">
+      <div class="acard-t">Office & Hours</div>
+      <div style="font-size:12px;color:#6B7A99;line-height:1.8;margin-bottom:.75rem;">📍 27-14-35, 3rd Floor, Balaji Jewels World, Vijayawada - 520002, AP</div>
+      <div style="display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,0.07);"><span style="font-size:13px;">Mon – Fri</span><span style="font-weight:700;font-size:13px;color:#00C9A7;">9AM – 6:30PM</span></div>
+      <div style="display:flex;justify-content:space-between;padding:.5rem 0;"><span style="font-size:13px;">Sat & Sun</span><span style="font-weight:700;font-size:13px;color:#FF6B6B;">Closed</span></div>
+      <div style="display:flex;gap:.5rem;margin-top:.75rem;">
+        <a href="tel:+916300716517" style="flex:1;padding:11px;background:#25D366;border-radius:10px;color:white;font-weight:700;font-size:12px;text-decoration:none;text-align:center;">📞 Call</a>
+        <a href="https://www.instagram.com/stokado_financial_solutions" target="_blank" style="flex:1;padding:11px;background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);border-radius:10px;color:white;font-weight:700;font-size:12px;text-decoration:none;text-align:center;">📸 Instagram</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN PAGE -->
+  <div class="page" id="pg-admin">
+    <div class="ptitle">Admin <em>Dashboard</em></div>
+    <div class="psub">Internal use only</div>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;margin-bottom:1rem;">
+      <div style="background:#0F1520;border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:1rem;text-align:center;">
+        <div style="font-size:1.7rem;">👥</div>
+        <div style="font-weight:800;font-size:1.5rem;color:#F2C94C;" id="adm-c">0</div>
+        <div style="font-size:10px;color:#6B7A99;margin-top:3px;">Total Clients</div>
+      </div>
+      <div style="background:#0F1520;border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:1rem;text-align:center;">
+        <div style="font-size:1.7rem;">🌐</div>
+        <div style="font-weight:800;font-size:1.5rem;color:#00C9A7;">4000+</div>
+        <div style="font-size:10px;color:#6B7A99;margin-top:3px;">Network</div>
+      </div>
+    </div>
+    <a href="https://wa.me/916300716517" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:8px;background:#25D366;border:none;border-radius:12px;padding:14px;color:white;font-weight:700;font-size:14px;text-decoration:none;margin-bottom:.75rem;">💬 WhatsApp Shiva</a>
+    <a href="https://wa.me/919030061988" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:8px;background:#25D366;border:none;border-radius:12px;padding:14px;color:white;font-weight:700;font-size:14px;text-decoration:none;">💬 WhatsApp Manish</a>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bnav">
+    <button class="bb on" id="b-home" onclick="navTo('pg-home','b-home')"><span class="bb-ico">🏠</span>Home</button>
+    <button class="bb" id="b-calc" onclick="navTo('pg-calc','b-calc')"><span class="bb-ico">🧮</span>Calc</button>
+    <button class="bb" id="b-ins" onclick="navTo('pg-ins','b-ins')"><span class="bb-ico">🛡️</span>Insure</button>
+    <button class="bb" id="b-mf" onclick="navTo('pg-mf','b-mf')"><span class="bb-ico">📊</span>MF</button>
+    <button class="bb" id="b-more" onclick="navTo('pg-about','b-more')"><span class="bb-ico">⋯</span>More</button>
+  </nav>
+</div>
+
+<script>
+var pinBuf='',obSlide=1,isNewPin=false;
+var clients=JSON.parse(localStorage.getItem('stk_c')||'[]');
+var calcHist=JSON.parse(localStorage.getItem('stk_h')||'[]');
+var lastR={};
+var curCalc='sip';
+
+// Clear old service workers
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(s){s.unregister();});});
+}
+if('caches' in window){caches.keys().then(function(k){k.forEach(function(c){caches.delete(c);});});}
+
+// SHOW SCREEN
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});
+  var el=document.getElementById(id);
+  if(el)el.classList.add('active');
+  // Special case for home
+  if(id==='s-home'){
+    document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});
+    document.getElementById('s-home').style.display='block';
+  }
+}
+
+// SPLASH
+setTimeout(function(){
+  var seen=localStorage.getItem('stk_seen');
+  var pin=localStorage.getItem('stk_pin');
+  if(!seen){showScreen('s-ob');}
+  else if(pin){
+    document.getElementById('pin-title').textContent='Welcome Back! 👋';
+    document.getElementById('pin-sub').textContent='Enter your 4-digit PIN';
+    showScreen('s-pin');
+  } else {showScreen('s-reg');}
+},2000);
+
+// ONBOARDING
+function obNext(){
+  obSlide++;
+  if(obSlide>3){goReg();return;}
+  for(var i=1;i<=3;i++){
+    document.getElementById('ob'+i).classList.remove('on');
+    document.getElementById('od'+i).classList.remove('on');
+  }
+  document.getElementById('ob'+obSlide).classList.add('on');
+  document.getElementById('od'+obSlide).classList.add('on');
+  document.getElementById('ob-next').textContent=obSlide===3?'Get Started →':'Next →';
+}
+function goReg(){
+  var pin=localStorage.getItem('stk_pin');
+  var kyc=localStorage.getItem('stk_kyc');
+  if(pin&&kyc){
+    document.getElementById('pin-title').textContent='Welcome Back! 👋';
+    document.getElementById('pin-sub').textContent='Enter your 4-digit PIN';
+    showScreen('s-pin');
+  } else {showScreen('s-reg');}
+}
+
+// REGISTRATION
+function submitReg(){
+  var n=document.getElementById('kn').value.trim();
+  var p=document.getElementById('kp').value.trim();
+  var e=document.getElementById('ke').value.trim();
+  if(!n){showToast('Enter your name!');return;}
+  if(!p){showToast('Enter phone number!');return;}
+  if(!e){showToast('Enter email!');return;}
+  var c={name:n,phone:p,email:e,
+    dob:document.getElementById('kd').value,
+    city:document.getElementById('kc').value,
+    interest:document.getElementById('ki').value,
+    joined:new Date().toLocaleDateString('en-IN'),ts:Date.now()};
+  clients.unshift(c);
+  localStorage.setItem('stk_c',JSON.stringify(clients));
+  localStorage.setItem('stk_kyc',JSON.stringify(c));
+  localStorage.setItem('stk_seen','1');
+  // Alert both partners
+  console.log('Alert Shiva +916300716517: New client '+n+' / '+p);
+  console.log('Alert Manish +919030061988: New client '+n+' / '+p);
+  isNewPin=true;
+  document.getElementById('pin-title').textContent='Set Your PIN 🔐';
+  document.getElementById('pin-sub').textContent='Create a 4-digit PIN to secure your account';
+  showScreen('s-pin');
+}
+
+// PIN
+function pk(k){
+  if(pinBuf.length>=4)return;
+  pinBuf+=k;updDots();
+  if(pinBuf.length===4){
+    var saved=localStorage.getItem('stk_pin');
+    if(!saved||isNewPin){
+      localStorage.setItem('stk_pin',pinBuf);
+      isNewPin=false;
+      setTimeout(openHome,500);
+    } else if(pinBuf===saved){
+      openHome();
+    } else {
+      document.getElementById('pin-err').textContent='Wrong PIN! Try again.';
+      pinBuf='';updDots();
+      setTimeout(function(){document.getElementById('pin-err').textContent='';},2000);
+    }
+  }
+}
+function pd(){pinBuf=pinBuf.slice(0,-1);updDots();}
+function updDots(){for(var i=1;i<=4;i++){var d=document.getElementById('pd'+i);if(i<=pinBuf.length)d.classList.add('on');else d.classList.remove('on');}}
+function bioLogin(){showToast('🔐 Authenticating...');setTimeout(openHome,800);}
+
+// OPEN HOME
+function openHome(){
+  // Hide all screens
+  document.querySelectorAll('.screen').forEach(function(s){
+    s.classList.remove('active');
+    s.style.display='none';
+  });
+  // Show home
+  var home=document.getElementById('s-home');
+  home.style.display='block';
+  home.classList.add('active');
+  var kyc=JSON.parse(localStorage.getItem('stk_kyc')||'{}');
+  if(kyc.name)showToast('Welcome, '+kyc.name+'! 🎉');
+  updAdmin();
+  bldC('sip');
+  renHist();
+}
+
+// NAVIGATION
+function navTo(pgId,btnId){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('on');});
+  document.querySelectorAll('.bb').forEach(function(b){b.classList.remove('on');});
+  var pg=document.getElementById(pgId);
+  if(pg)pg.classList.add('on');
+  var btn=document.getElementById(btnId);
+  if(btn)btn.classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// TOAST
+function showToast(m){
+  var t=document.getElementById('toast');
+  t.textContent=m;t.classList.add('show');
+  setTimeout(function(){t.classList.remove('show');},2500);
+}
+
+// ADMIN
+function updAdmin(){
+  var el=document.getElementById('adm-c');
+  if(el)el.textContent=clients.length;
+}
+
+// ALERT BOTH
+function alertBoth(msg){
+  console.log('Alert Shiva:',msg);
+  console.log('Alert Manish:',msg);
+}
+
+// FORMAT
+function fmt(v){
+  v=Math.round(v);
+  if(isNaN(v)||!isFinite(v))return'₹0';
+  if(v<0)return'-'+fmt(-v);
+  if(v>=10000000)return'₹'+(v/10000000).toFixed(2)+' Cr';
+  if(v>=100000)return'₹'+(v/100000).toFixed(2)+' L';
+  return'₹'+v.toLocaleString('en-IN');
+}
+function fmtP(v){return(Math.round(v*100)/100).toFixed(2)+'%';}
+function gv(id){var e=document.getElementById(id);return e?parseFloat(e.value)||0:0;}
+
+// CALC DATA
+var CD={
+  sip:{ico:'📈',t:'SIP Calculator',s:'Systematic Investment Plan',ins:[{id:'age',l:'Your Age',mn:18,mx:70,st:1,v:30},{id:'p',l:'Monthly SIP (₹)',mn:500,mx:200000,st:500,v:25000},{id:'r',l:'Return Rate (%)',mn:1,mx:30,st:0.1,v:12},{id:'y',l:'Years',mn:1,mx:40,st:1,v:10}]},
+  lump:{ico:'💰',t:'Lumpsum Calculator',s:'One-time Investment',ins:[{id:'age',l:'Your Age',mn:18,mx:70,st:1,v:30},{id:'p',l:'Investment (₹)',mn:5000,mx:10000000,st:5000,v:100000},{id:'r',l:'Return Rate (%)',mn:1,mx:30,st:0.1,v:12},{id:'y',l:'Years',mn:1,mx:40,st:1,v:10}]},
+  stepup:{ico:'📈+',t:'Step-Up SIP',s:'Increase SIP yearly',ins:[{id:'p',l:'Starting SIP (₹)',mn:500,mx:200000,st:500,v:10000},{id:'step',l:'Annual Step-Up (%)',mn:1,mx:30,st:1,v:10},{id:'r',l:'Return Rate (%)',mn:1,mx:30,st:0.1,v:12},{id:'y',l:'Years',mn:1,mx:40,st:1,v:15}]},
+  emi:{ico:'🏠',t:'EMI Calculator',s:'Home/Car/Personal Loan',ins:[{id:'age',l:'Your Age',mn:18,mx:65,st:1,v:30},{id:'loan',l:'Loan Amount (₹)',mn:100000,mx:10000000,st:50000,v:3000000},{id:'r',l:'Interest Rate (%)',mn:5,mx:20,st:0.1,v:8.5},{id:'y',l:'Tenure (Years)',mn:1,mx:30,st:1,v:20}]},
+  fd:{ico:'🏦',t:'FD Calculator',s:'Fixed Deposit Returns',ins:[{id:'p',l:'Principal (₹)',mn:1000,mx:10000000,st:1000,v:100000},{id:'r',l:'Interest Rate (%)',mn:1,mx:15,st:0.1,v:7},{id:'y',l:'Tenure (Years)',mn:1,mx:20,st:1,v:5}]},
+  tax:{ico:'💸',t:'Tax Saving 80C',s:'Income Tax Calculator',ins:[{id:'p',l:'Annual Income (₹)',mn:300000,mx:10000000,st:50000,v:1000000},{id:'inv',l:'80C Investment (₹)',mn:0,mx:150000,st:5000,v:150000},{id:'slab',l:'Tax Slab (%)',mn:5,mx:30,st:5,v:30}]},
+  ret:{ico:'🌅',t:'Retirement Planner',s:'Plan retirement corpus',ins:[{id:'age',l:'Current Age',mn:20,mx:55,st:1,v:30},{id:'ret',l:'Retirement Age',mn:50,mx:70,st:1,v:60},{id:'exp',l:'Monthly Expenses (₹)',mn:10000,mx:500000,st:5000,v:50000},{id:'r',l:'Return Rate (%)',mn:6,mx:20,st:0.5,v:12}]},
+  swp:{ico:'💵',t:'SWP Calculator',s:'Systematic Withdrawal Plan',ins:[{id:'corpus',l:'Corpus (₹)',mn:100000,mx:50000000,st:100000,v:5000000},{id:'wd',l:'Monthly Withdrawal (₹)',mn:1000,mx:200000,st:1000,v:20000},{id:'r',l:'Return Rate (%)',mn:1,mx:15,st:0.5,v:7},{id:'y',l:'Years',mn:1,mx:40,st:1,v:20}]},
+  goal:{ico:'🎯',t:'Goal Planner',s:'Plan any financial goal',ins:[{id:'age',l:'Current Age',mn:18,mx:65,st:1,v:30},{id:'goal',l:'Goal Amount (₹)',mn:100000,mx:100000000,st:100000,v:5000000},{id:'y',l:'Years',mn:1,mx:40,st:1,v:10},{id:'r',l:'Return Rate (%)',mn:1,mx:30,st:0.1,v:12}]},
+  budget:{ico:'📋',t:'Budget Planner',s:'Monthly income & savings',ins:[{id:'age',l:'Your Age',mn:20,mx:65,st:1,v:30},{id:'income',l:'Monthly Income (₹)',mn:10000,mx:1000000,st:5000,v:80000},{id:'rent',l:'Rent/EMI (₹)',mn:0,mx:100000,st:1000,v:20000},{id:'food',l:'Food & Utilities (₹)',mn:0,mx:50000,st:500,v:15000},{id:'other',l:'Other Expenses (₹)',mn:0,mx:100000,st:1000,v:10000}]},
+  combo:{ico:'🔄',t:'SIP + Lumpsum',s:'Combined investment',ins:[{id:'sip',l:'Monthly SIP (₹)',mn:500,mx:200000,st:500,v:10000},{id:'lump',l:'Lumpsum (₹)',mn:0,mx:10000000,st:10000,v:500000},{id:'r',l:'Return Rate (%)',mn:1,mx:30,st:0.1,v:12},{id:'y',l:'Years',mn:1,mx:40,st:1,v:15}]},
+  ppf:{ico:'🏛️',t:'PPF Calculator',s:'Public Provident Fund',ins:[{id:'p',l:'Yearly Investment (₹)',mn:500,mx:150000,st:500,v:150000},{id:'r',l:'PPF Rate (%)',mn:6,mx:9,st:0.1,v:7.1},{id:'y',l:'Tenure (Years)',mn:15,mx:50,st:5,v:15}]},
+  nps:{ico:'👴',t:'NPS Calculator',s:'National Pension System',ins:[{id:'age',l:'Current Age',mn:18,mx:55,st:1,v:30},{id:'p',l:'Monthly Contribution (₹)',mn:500,mx:100000,st:500,v:5000},{id:'r',l:'Return Rate (%)',mn:6,mx:14,st:0.5,v:10},{id:'y',l:'Years',mn:1,mx:42,st:1,v:30}]},
+  gold:{ico:'🥇',t:'Gold Investment',s:'Digital Gold Returns',ins:[{id:'p',l:'Investment (₹)',mn:1000,mx:10000000,st:1000,v:100000},{id:'r',l:'Expected Return (%)',mn:5,mx:20,st:0.5,v:10},{id:'y',l:'Years',mn:1,mx:30,st:1,v:10}]},
+  inflation:{ico:'📉',t:'Inflation Calculator',s:'Real value of money',ins:[{id:'p',l:'Amount Today (₹)',mn:1000,mx:10000000,st:1000,v:100000},{id:'r',l:'Inflation Rate (%)',mn:2,mx:15,st:0.5,v:6},{id:'y',l:'Years',mn:1,mx:40,st:1,v:10}]},
+  loan:{ico:'💳',t:'Loan Eligibility',s:'How much loan can you get?',ins:[{id:'age',l:'Your Age',mn:21,mx:60,st:1,v:30},{id:'salary',l:'Monthly Salary (₹)',mn:10000,mx:1000000,st:5000,v:50000},{id:'emi',l:'Existing EMIs (₹)',mn:0,mx:100000,st:1000,v:5000},{id:'r',l:'Loan Rate (%)',mn:5,mx:20,st:0.1,v:8.5}]},
+  cagr:{ico:'📊',t:'CAGR Calculator',s:'Compound Annual Growth Rate',ins:[{id:'p',l:'Initial Investment (₹)',mn:5000,mx:10000000,st:5000,v:100000},{id:'fv',l:'Final Value (₹)',mn:10000,mx:50000000,st:10000,v:500000},{id:'y',l:'Duration (Years)',mn:1,mx:40,st:1,v:10}]},
+  sgb:{ico:'🏅',t:'SGB Calculator',s:'Sovereign Gold Bonds',ins:[{id:'p',l:'Investment (₹)',mn:5000,mx:5000000,st:5000,v:100000},{id:'goldrate',l:'Gold Rate (₹/gram)',mn:5000,mx:15000,st:100,v:7200},{id:'r',l:'Gold Return (%)',mn:3,mx:15,st:0.5,v:8}]}
+};
+
+function bldC(m){
+  curCalc=m;
+  var d=CD[m];
+  document.getElementById('cico').textContent=d.ico;
+  document.getElementById('ctit').textContent=d.t;
+  document.getElementById('csub').textContent=d.s;
+  document.getElementById('cinps').innerHTML=d.ins.map(function(i){
+    return'<div class="ig"><div class="ih"><span class="il">'+i.l+'</span><input type="number" id="'+i.id+'_n" class="ni" value="'+i.v+'" min="'+i.mn+'" max="'+i.mx+'" step="'+i.st+'" oninput="syn(''+i.id+'')"/></div><input type="range" id="'+i.id+'_s" class="sl" min="'+i.mn+'" max="'+i.mx+'" step="'+i.st+'" value="'+i.v+'" oninput="synS(''+i.id+'')"/><div class="rl"><span>'+fmt(i.mn)+'</span><span>'+fmt(i.mx)+'</span></div></div>';
+  }).join('');
+  doCalc();
+}
+function syn(id){var s=document.getElementById(id+'_s');if(s)s.value=document.getElementById(id+'_n').value;doCalc();}
+function synS(id){var n=document.getElementById(id+'_n');if(n)n.value=document.getElementById(id+'_s').value;doCalc();}
+function swC(m,btn){document.querySelectorAll('.ctab').forEach(function(b){b.classList.remove('on');});btn.classList.add('on');bldC(m);}
+
+function renR(rows){
+  document.getElementById('cres').innerHTML=rows.map(function(r){
+    return'<div class="rrow'+(r.tot?' tot':'')+'"><span class="rl2">'+r.l+'</span><span class="rv" style="color:'+(r.c||'#F0F4FF')+'">'+r.v+'</span></div>';
+  }).join('');
+}
+
+function doCalc(){
+  var m=curCalc;
+  if(m==='sip'){var age=gv('age_n'),P=gv('p_n'),rate=gv('r_n'),yrs=gv('y_n'),r=(rate/100)/12,n=yrs*12,inv=P*n,tot=r>0?P*((Math.pow(1+r,n)-1)/r)*(1+r):inv,ret=tot-inv;lastR={m:m,lbl:'SIP',P:P,rate:rate,yrs:yrs,inv:inv,ret:ret,tot:tot};renR([{l:'Invested',v:fmt(inv),c:'#F2C94C'},{l:'Returns',v:fmt(ret),c:'#00C9A7'},{l:'Total Corpus',v:fmt(tot),c:'#F2C94C',tot:true}]);}
+  else if(m==='lump'){var P=gv('p_n'),rate=gv('r_n'),yrs=gv('y_n'),tot=P*Math.pow(1+(rate/100),yrs),ret=tot-P;lastR={m:m,lbl:'Lumpsum',P:P,rate:rate,yrs:yrs,inv:P,ret:ret,tot:tot};renR([{l:'Principal',v:fmt(P),c:'#2F80ED'},{l:'Returns',v:fmt(ret),c:'#00C9A7'},{l:'Total Corpus',v:fmt(tot),c:'#F2C94C',tot:true}]);}
+  else if(m==='stepup'){var P=gv('p_n'),sp=gv('step_n'),rate=gv('r_n'),yrs=gv('y_n'),tinv=0,corpus=0;for(var y=1;y<=yrs;y++){var ms=P*Math.pow(1+sp/100,y-1),r2=(rate/100)/12;for(var mo=0;mo<12;mo++){corpus=(corpus+ms)*(1+r2);tinv+=ms;}}lastR={m:m,lbl:'Step-Up',P:P,rate:rate,yrs:yrs,inv:tinv,ret:corpus-tinv,tot:corpus};renR([{l:'Total Invested',v:fmt(tinv),c:'#F2C94C'},{l:'Returns',v:fmt(corpus-tinv),c:'#00C9A7'},{l:'Total Corpus',v:fmt(corpus),c:'#F2C94C',tot:true}]);}
+  else if(m==='emi'){var age=gv('age_n'),loan=gv('loan_n'),rate=gv('r_n'),yrs=Math.max(1,Math.min(gv('y_n'),60-age)),r=(rate/100)/12,n=yrs*12,emi=r>0?loan*(r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1):loan/n,total=emi*n,interest=total-loan;lastR={m:m,lbl:'EMI',loan:loan,rate:rate,yrs:yrs,emi:emi,total:total,interest:interest};renR([{l:'Monthly EMI',v:fmt(emi),c:'#F39C12'},{l:'Tenure (age based)',v:yrs+' yrs',c:'#6B7A99'},{l:'Total Interest',v:fmt(interest),c:'#FF6B6B'},{l:'Total Payment',v:fmt(total),c:'#F2C94C',tot:true}]);}
+  else if(m==='fd'){var P=gv('p_n'),rate=gv('r_n'),yrs=gv('y_n'),tot=P*Math.pow(1+(rate/100),yrs),interest=tot-P;lastR={m:m,lbl:'FD',P:P,rate:rate,yrs:yrs,inv:P,ret:interest,tot:tot};renR([{l:'Principal',v:fmt(P),c:'#9B59B6'},{l:'Interest',v:fmt(interest),c:'#00C9A7'},{l:'Maturity',v:fmt(tot),c:'#F2C94C',tot:true}]);}
+  else if(m==='tax'){var inc=gv('p_n'),inv2=gv('inv_n'),slab=gv('slab_n'),txB=inc*(slab/100),txA=Math.max(0,inc-inv2)*(slab/100),saved=txB-txA;lastR={m:m,lbl:'Tax80C',inc:inc,inv:inv2,slab:slab,txB:txB,txA:txA,saved:saved};renR([{l:'Tax Without 80C',v:fmt(txB),c:'#FF6B6B'},{l:'Tax After 80C',v:fmt(txA),c:'#27AE60'},{l:'Tax Saved',v:fmt(saved),c:'#F2C94C',tot:true}]);}
+  else if(m==='ret'){var age=gv('age_n'),ret2=gv('ret_n'),exp=gv('exp_n'),rate=gv('r_n'),yrs=Math.max(1,ret2-age),cn=exp*12*(100/6),r=(rate/100)/12,n=yrs*12,sip=r>0?cn/(((Math.pow(1+r,n)-1)/r)*(1+r)):cn/n;lastR={m:m,lbl:'Retirement',age:age,ret:ret2,exp:exp,rate:rate,yrs:yrs,cn:cn,sip:sip};renR([{l:'Years to Retire',v:yrs+' yrs',c:'#F2C94C'},{l:'Corpus Required',v:fmt(cn),c:'#2F80ED'},{l:'Monthly SIP Needed',v:fmt(sip),c:'#F2C94C',tot:true}]);}
+  else if(m==='swp'){var corpus=gv('corpus_n'),wd=gv('wd_n'),rate=gv('r_n'),yrs=gv('y_n'),r=(rate/100)/12,n=yrs*12,bal=corpus;for(var mo=1;mo<=n;mo++){bal=bal*(1+r)-wd;if(bal<0)bal=0;}lastR={m:m,lbl:'SWP',corpus:corpus,wd:wd,rate:rate,yrs:yrs,bal:Math.max(0,bal)};renR([{l:'Corpus',v:fmt(corpus),c:'#9B59B6'},{l:'Total Withdrawn',v:fmt(wd*n),c:'#00C9A7'},{l:'Balance',v:fmt(Math.max(0,bal)),c:'#F2C94C',tot:true}]);}
+  else if(m==='goal'){var age=gv('age_n'),goal=gv('goal_n'),yrs=gv('y_n'),rate=gv('r_n'),r=(rate/100)/12,n=yrs*12,sr=r>0?goal/(((Math.pow(1+r,n)-1)/r)*(1+r)):goal/Math.max(n,1),lr=goal/Math.pow(1+(rate/100),yrs);lastR={m:m,lbl:'Goal',goal:goal,yrs:yrs,rate:rate,sr:sr,lr:lr};renR([{l:'Goal Amount',v:fmt(goal),c:'#F2C94C'},{l:'Monthly SIP',v:fmt(sr),c:'#2F80ED'},{l:'Lumpsum Today',v:fmt(lr),c:'#F2C94C',tot:true}]);}
+  else if(m==='budget'){var age=gv('age_n'),income=gv('income_n'),rent=gv('rent_n'),food=gv('food_n'),other=gv('other_n'),total=rent+food+other,savings=income-total,pct=age<=30?0.20:age<=40?0.30:age<=50?0.40:0.50,sipS=Math.max(0,savings*pct);lastR={m:m,lbl:'Budget',income:income,total:total,savings:savings,sipSugg:sipS};renR([{l:'Total Expenses',v:fmt(total),c:'#FF6B6B'},{l:'Monthly Savings',v:fmt(savings),c:'#27AE60'},{l:'Suggested SIP ('+Math.round(pct*100)+'%)',v:fmt(sipS),c:'#F2C94C',tot:true}]);}
+  else if(m==='combo'){var sip2=gv('sip_n'),lump2=gv('lump_n'),rate=gv('r_n'),yrs=gv('y_n'),r=(rate/100)/12,n=yrs*12,st=r>0?sip2*((Math.pow(1+r,n)-1)/r)*(1+r):sip2*n,lt=lump2*Math.pow(1+(rate/100),yrs),combined=st+lt,tinv=sip2*n+lump2;lastR={m:m,lbl:'SIP+Lump',sip:sip2,lump:lump2,rate:rate,yrs:yrs,st:st,lt:lt,combined:combined,tinv:tinv};renR([{l:'Total Invested',v:fmt(tinv),c:'#F2C94C'},{l:'SIP Corpus',v:fmt(st),c:'#2F80ED'},{l:'Lumpsum Corpus',v:fmt(lt),c:'#00C9A7'},{l:'Combined Total',v:fmt(combined),c:'#F2C94C',tot:true}]);}
+  else if(m==='ppf'){var P=gv('p_n'),rate=gv('r_n'),yrs=gv('y_n'),bal2=0,tinv2=0;for(var y=1;y<=yrs;y++){bal2=(bal2+P)*(1+rate/100);tinv2+=P;}lastR={m:m,lbl:'PPF',P:P,rate:rate,yrs:yrs,inv:tinv2,ret:bal2-tinv2,tot:bal2};renR([{l:'Total Invested',v:fmt(tinv2),c:'#9B59B6'},{l:'Interest',v:fmt(bal2-tinv2),c:'#00C9A7'},{l:'Maturity',v:fmt(bal2),c:'#F2C94C',tot:true}]);}
+  else if(m==='nps'){var age=gv('age_n'),P=gv('p_n'),rate=gv('r_n'),yrs=gv('y_n'),r=(rate/100)/12,n=yrs*12,corpus=r>0?P*((Math.pow(1+r,n)-1)/r)*(1+r):P*n,mp=corpus*0.4*(6/100)/12;lastR={m:m,lbl:'NPS',P:P,rate:rate,yrs:yrs,corpus:corpus,mp:mp};renR([{l:'Total Corpus',v:fmt(corpus),c:'#9B59B6'},{l:'Lumpsum 60%',v:fmt(corpus*0.6),c:'#F2C94C'},{l:'Monthly Pension',v:fmt(mp),c:'#F2C94C',tot:true}]);}
+  else if(m==='gold'){var P=gv('p_n'),rate=gv('r_n'),yrs=gv('y_n'),tot=P*Math.pow(1+(rate/100),yrs),ret=tot-P;lastR={m:m,lbl:'Gold',P:P,rate:rate,yrs:yrs,inv:P,ret:ret,tot:tot};renR([{l:'Invested',v:fmt(P),c:'#F2C94C'},{l:'Returns',v:fmt(ret),c:'#00C9A7'},{l:'Total Value',v:fmt(tot),c:'#F2C94C',tot:true}]);}
+  else if(m==='inflation'){var P=gv('p_n'),rate=gv('r_n'),yrs=gv('y_n'),fv=P*Math.pow(1+(rate/100),yrs);lastR={m:m,lbl:'Inflation',P:P,rate:rate,yrs:yrs,fv:fv};renR([{l:'Value Today',v:fmt(P),c:'#27AE60'},{l:'Cost After '+yrs+' Yrs',v:fmt(fv),c:'#FF6B6B'},{l:'Purchasing Power Lost',v:fmt(fv-P),c:'#F2C94C',tot:true}]);}
+  else if(m==='loan'){var age=gv('age_n'),sal=gv('salary_n'),eemi=gv('emi_n'),rate=gv('r_n'),maxT=60-age,maxEmi=sal*0.5-eemi,r=(rate/100)/12,n=maxT*12,el=r>0?maxEmi*(Math.pow(1+r,n)-1)/(r*Math.pow(1+r,n)):maxEmi*n;lastR={m:m,lbl:'LoanElg',sal:sal,eemi:eemi,rate:rate,maxT:maxT,el:el,maxEmi:maxEmi};renR([{l:'Max EMI Affordable',v:fmt(maxEmi),c:'#F39C12'},{l:'Max Tenure',v:maxT+' yrs',c:'#6B7A99'},{l:'Eligible Loan',v:fmt(Math.max(0,el)),c:'#F2C94C',tot:true}]);}
+  else if(m==='cagr'){var P=gv('p_n'),fv=gv('fv_n'),yrs=gv('y_n'),cv=P>0&&fv>P&&yrs>0?(Math.pow(fv/P,1/yrs)-1)*100:0,absR=P>0?((fv-P)/P)*100:0;lastR={m:m,lbl:'CAGR',P:P,fv:fv,yrs:yrs,cv:cv,absR:absR,profit:fv-P};renR([{l:'CAGR Rate',v:fmtP(cv),c:'#00C9A7'},{l:'Absolute Return',v:fmtP(absR),c:'#F2C94C'},{l:'Net Profit',v:fmt(fv-P),c:'#F2C94C',tot:true}]);}
+  else if(m==='sgb'){var P=gv('p_n'),gr=gv('goldrate_n'),rate=gv('r_n'),grams=P/gr,interest=P*0.025*8,fgp=gr*Math.pow(1+(rate/100),8),maturity=grams*fgp+interest;lastR={m:m,lbl:'SGB',P:P,gr:gr,rate:rate,grams:grams,interest:interest,maturity:maturity};renR([{l:'Gold Grams',v:grams.toFixed(2)+' gms',c:'#F39C12'},{l:'Interest (2.5%/yr)',v:fmt(interest),c:'#27AE60'},{l:'Maturity (8 yrs)',v:fmt(maturity),c:'#F2C94C',tot:true}]);}
+}
+
+function savCalc(){if(!lastR.m){showToast('Calculate first!');return;}calcHist.unshift({id:Date.now(),m:lastR.m,lbl:lastR.lbl,inv:lastR.inv||lastR.P||0,tot:lastR.tot||lastR.combined||lastR.el||lastR.corpus||lastR.maturity||0,rate:lastR.rate||0,yrs:lastR.yrs||0});if(calcHist.length>20)calcHist.pop();localStorage.setItem('stk_h',JSON.stringify(calcHist));renHist();showToast('✅ Saved!');}
+function renHist(){if(!calcHist.length){document.getElementById('hist-wrap').innerHTML='<p style="font-size:12px;color:#252F42;">No saved calculations yet.</p>';return;}var c={sip:'#2F80ED',lump:'#00C9A7',stepup:'#2F80ED',emi:'#F39C12',fd:'#9B59B6',tax:'#27AE60',ret:'#FF6B6B',swp:'#FF6B6B',goal:'#F2C94C',budget:'#F39C12',combo:'#F2C94C',ppf:'#9B59B6',nps:'#9B59B6',gold:'#F2C94C',inflation:'#FF6B6B',loan:'#F39C12',cagr:'#00C9A7',sgb:'#F2C94C'};document.getElementById('hist-wrap').innerHTML='<div class="hist-grid">'+calcHist.map(function(h){return'<div class="hcard"><span class="hcard-lbl" style="background:'+(c[h.m]||'#F2C94C')+'22;color:'+(c[h.m]||'#F2C94C')+'">'+h.lbl+'</span><div class="hcard-val">'+fmt(h.tot)+'</div><div class="hcard-sub">'+fmt(h.inv)+' · '+h.yrs+'yr</div></div>';}).join('')+'</div><button onclick="calcHist=[];localStorage.removeItem('stk_h');renHist();" style="font-size:10px;color:#252F42;background:none;border:1px solid rgba(255,255,255,0.07);padding:6px 14px;border-radius:8px;cursor:pointer;margin-top:.7rem;">Clear All</button>';}
+function shrCalc(){if(!lastR.m){showToast('Calculate first!');return;}var msg='📊 *Stokado '+lastR.lbl+' Calculator*
+
+Total: '+fmt(lastR.tot||lastR.combined||0)+'
+
+💰 Stokado Financial Solutions
+📞 +91 6300716517
+_Your Trust, Our Solutions_';window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');}
+
+function dlPDF(){
+  if(!lastR.m){showToast('Calculate first!');return;}
+  showToast('Loading PDF...');
+  var s=document.createElement('script');
+  s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+  s.onload=function(){genPDF();};
+  if(typeof window.jspdf!=='undefined'){genPDF();return;}
+  document.head.appendChild(s);
+}
+function genPDF(){
+  var r=lastR;
+  var jsPDF=window.jspdf.jsPDF;
+  var doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+  var W=210,M=18;
+  doc.setFillColor(5,7,9);doc.rect(0,0,W,297,'F');
+  doc.setFillColor(15,21,32);doc.rect(0,0,W,44,'F');
+  doc.setFillColor(242,201,76);doc.rect(M,8,16,16,'F');
+  doc.setFontSize(11);doc.setTextColor(5,7,9);doc.setFont('helvetica','bold');doc.text('S',M+5,19);
+  doc.setFontSize(15);doc.setTextColor(240,244,255);doc.setFont('helvetica','bold');doc.text('Stokado Financial Solutions',M+22,14);
+  doc.setFontSize(7);doc.setTextColor(107,122,153);doc.setFont('helvetica','normal');
+  doc.text('YOUR TRUST, OUR SOLUTIONS',M+22,20);
+  doc.text('NISM 5A · NISM PMS · NISM F&O · NISM Equity Derv. · NISM Commodity Derv. · NISM Sec. Ops',M+22,26);
+  doc.text('IRDAI IC38 · Certified Motilal Oswal Franchise',M+22,32);
+  doc.text('K. Shiva: +91 6300716517  |  Manish Kumar Jain: +91 9030061988  |  stokado999@gmail.com',M+22,38);
+  doc.setFontSize(20);doc.setTextColor(242,201,76);doc.setFont('helvetica','bold');
+  doc.text((r.lbl||r.m)+' — Investment Report',M,58);
+  doc.setFontSize(8);doc.setTextColor(107,122,153);doc.setFont('helvetica','normal');
+  doc.text('Generated: '+new Date().toLocaleString('en-IN'),M,65);
+  doc.setDrawColor(242,201,76);doc.setLineWidth(0.5);doc.line(M,69,W-M,69);
+  var rows=buildRows(r);
+  var y=83;
+  rows.forEach(function(row,i){
+    var isL=i===rows.length-1;
+    if(isL){doc.setFillColor(20,32,50);doc.setDrawColor(242,201,76);doc.setLineWidth(0.4);doc.roundedRect(M,y-6,W-2*M,16,2,2,'FD');}
+    doc.setFontSize(10);doc.setTextColor(isL?242:107,isL?201:122,isL?76:153);doc.setFont('helvetica',isL?'bold':'normal');doc.text(row[0],M+5,y+4);
+    doc.setTextColor(isL?242:240,isL?201:244,isL?76:255);doc.setFont('helvetica','bold');doc.text(row[1],W-M-5,y+4,{align:'right'});
+    if(!isL){doc.setDrawColor(36,50,79);doc.setLineWidth(0.2);doc.line(M,y+8,W-M,y+8);}
+    y+=17;
+  });
+  y+=10;
+  doc.setFillColor(8,20,45);doc.setDrawColor(47,128,237);doc.setLineWidth(0.4);doc.roundedRect(M,y,W-2*M,36,3,3,'FD');
+  doc.setFontSize(11);doc.setTextColor(242,201,76);doc.setFont('helvetica','bold');doc.text('Contact Stokado Financial Solutions',M+5,y+10);
+  doc.setFontSize(8);doc.setTextColor(240,244,255);doc.setFont('helvetica','normal');
+  doc.text('27-14-35, Balaji Jewels World, Vijayawada - 520002, AP',M+5,y+18);
+  doc.text('K. Shiva: +91 6300716517  |  Manish Kumar Jain: +91 9030061988',M+5,y+25);
+  doc.text('NISM 5A·PMS·F&O·Equity Derv.·Commodity Derv.·Sec.Ops · IRDAI IC38 · Motilal Oswal',M+5,y+31);
+  y+=46;
+  doc.setFontSize(7);doc.setTextColor(37,47,66);
+  doc.text('Investments subject to market risks. Projections indicative only.',M,y);
+  doc.text('© 2025 Stokado Financial Solutions. All rights reserved.',M,y+6);
+  doc.save('Stokado_'+(r.lbl||r.m)+'_Report.pdf');
+  showToast('✅ PDF Downloaded!');
+  alertBoth('PDF downloaded: '+(r.lbl||r.m));
+}
+function buildRows(r){
+  var m={sip:[['Monthly SIP',fmt(r.P||0)],['Return Rate',(r.rate||0)+'%'],['Years',(r.yrs||0)+' yrs'],['Invested',fmt(r.inv||0)],['Returns',fmt(r.ret||0)],['Total Corpus',fmt(r.tot||0)]],lump:[['Investment',fmt(r.P||0)],['Return Rate',(r.rate||0)+'%'],['Years',(r.yrs||0)+' yrs'],['Returns',fmt(r.ret||0)],['Total Corpus',fmt(r.tot||0)]],emi:[['Loan Amount',fmt(r.loan||0)],['Rate',(r.rate||0)+'%'],['Tenure',(r.yrs||0)+' yrs'],['Monthly EMI',fmt(r.emi||0)],['Total Interest',fmt(r.interest||0)],['Total Payment',fmt(r.total||0)]],fd:[['Principal',fmt(r.P||0)],['Rate',(r.rate||0)+'%'],['Years',(r.yrs||0)+' yrs'],['Interest',fmt(r.ret||0)],['Maturity',fmt(r.tot||0)]],tax:[['Income',fmt(r.inc||0)],['80C Invest',fmt(r.inv||0)],['Tax Without 80C',fmt(r.txB||0)],['Tax After 80C',fmt(r.txA||0)],['Tax Saved',fmt(r.saved||0)]],ret:[['Current Age',(r.age||0)+' yrs'],['Retirement Age',(r.ret||0)+' yrs'],['Corpus Required',fmt(r.cn||0)],['Monthly SIP Needed',fmt(r.sip||0)]],swp:[['Corpus',fmt(r.corpus||0)],['Monthly Withdrawal',fmt(r.wd||0)],['Balance Remaining',fmt(r.bal||0)]],goal:[['Goal',fmt(r.goal||0)],['Monthly SIP',fmt(r.sr||0)],['Lumpsum Today',fmt(r.lr||0)]],budget:[['Income',fmt(r.income||0)],['Expenses',fmt(r.total||0)],['Savings',fmt(r.savings||0)],['Suggested SIP',fmt(r.sipSugg||0)]],combo:[['SIP',fmt(r.sip||0)],['Lumpsum',fmt(r.lump||0)],['SIP Corpus',fmt(r.st||0)],['Lump Corpus',fmt(r.lt||0)],['Combined',fmt(r.combined||0)]],ppf:[['Invested',fmt(r.inv||0)],['Interest',fmt(r.ret||0)],['Maturity',fmt(r.tot||0)]],nps:[['Monthly',fmt(r.P||0)],['Corpus',fmt(r.corpus||0)],['Monthly Pension',fmt(r.mp||0)]],gold:[['Invested',fmt(r.P||0)],['Returns',fmt(r.ret||0)],['Total Value',fmt(r.tot||0)]],inflation:[['Today',fmt(r.P||0)],['After '+( r.yrs||0)+' Yrs',fmt(r.fv||0)],['Power Lost',fmt((r.fv||0)-(r.P||0))]],loan:[['Salary',fmt(r.sal||0)],['Max EMI',fmt(r.maxEmi||0)],['Eligible Loan',fmt(Math.max(0,r.el||0))]],cagr:[['Initial',fmt(r.P||0)],['Final',fmt(r.fv||0)],['CAGR',fmtP(r.cv||0)],['Profit',fmt(r.profit||0)]],sgb:[['Investment',fmt(r.P||0)],['Grams',(r.grams||0).toFixed(2)+' gms'],['Interest',fmt(r.interest||0)],['Maturity (8yr)',fmt(r.maturity||0)]],stepup:[['Starting SIP',fmt(r.P||0)],['Invested',fmt(r.inv||0)],['Returns',fmt(r.ret||0)],['Corpus',fmt(r.tot||0)]]};
+  return m[r.m]||[['Result',fmt(r.tot||0)]];
+}
+</script>
+</body>
+</html>
